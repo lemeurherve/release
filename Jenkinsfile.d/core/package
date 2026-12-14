@@ -224,9 +224,7 @@ pipeline {
               stages {
                 stage('Windows') {
                   agent {
-                    kubernetes {
-                      yamlFile 'PodTemplates.d/package-windows.yaml'
-                    }
+                    label 'infratest-windows'
                   }
                   stages {
                     stage('Build MSI') {

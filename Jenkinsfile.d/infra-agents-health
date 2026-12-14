@@ -119,24 +119,6 @@ pipeline {
             '''
           }
         }
-        stage('Test Windows Agent `package-windows`') {
-          agent {
-            kubernetes {
-              yamlFile 'PodTemplates.d/package-windows.yaml'
-            }
-          }
-          steps {
-            pwsh 'java -version'
-            container('build-dotnet') {
-                powershell 'msbuild -version'
-                checkout scm
-                // Ensure we can get the secondary git repository used for packaging
-                dir (WORKING_DIRECTORY) {
-                  git branch: PACKAGING_GIT_BRANCH, url: PACKAGING_GIT_REPOSITORY
-                }
-            }
-          }
-        }
         stage('Test Linux VM Agent `infratest-linux`') {
           agent {
             label 'infratest-linux'
@@ -176,6 +158,12 @@ pipeline {
           }
           steps {
             pwsh 'java -version'
+            powershell 'msbuild -version'
+            checkout scm
+            // Ensure we can get the secondary git repository used for packaging
+            dir (WORKING_DIRECTORY) {
+              git branch: PACKAGING_GIT_BRANCH, url: PACKAGING_GIT_REPOSITORY
+            }
           }
         }
       }
